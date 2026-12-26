@@ -43,7 +43,7 @@ jobs:
         with: { name: zip-linux, path: Hivegrind-FM1-Linux.zip }
   mac:
     needs: linux
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with: { persist-credentials: false }
@@ -94,7 +94,7 @@ jobs:
           b/Release/synth_test.exe
           b/Release/plugin_test.exe
           curl -fsSL -o p.zip $PLUGINVAL/pluginval_Windows.zip
-          echo "c08e61ce3b96db41636f8ec7e76f4c7e2c13ebdac7fa1b5a1f52b4f32ec715ab  p.zip" | sha256sum -c - && unzip -q p.zip
+          echo "c08e61ce3b96db41636f8ec7e76f4c7e2c13ebdac7fa1b5a1f52b4f32ec715ab  p.zip" | sha256sum -c - && 7z x -y p.zip > /dev/null
           mkdir -p out && cp -r "b/HivegrindFM1_artefacts/Release/VST3/Hivegrind FM1.vst3" plugin/INSTALL.txt plugin/LICENSE-AGPL-3.0.txt out/
           ./pluginval.exe --strictness-level 10 --validate-in-process --timeout-ms 300000 --validate "$(cygpath -w "$PWD/out/Hivegrind FM1.vst3")" > pv.log 2>&1 || { tail -80 pv.log; exit 1; }
           echo "pluginval: strictness 10 passed"

@@ -5,8 +5,10 @@
     tools/make_pages.py [OUT_DIR]        (default: build/pages)
 
 It goes on the gh-pages branch: tools/publish_pages.sh."""
+import hashlib
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -35,6 +37,24 @@ shutil.copy(root / "docs/img/screen-home.png", out / "img/screen.png")
 front = (root / "web/landing.html").read_text(encoding="utf-8").replace("/*HIVE*/", (root / "web/hive.css").read_text(encoding="utf-8"))
 (out / "index.html").write_text(front.replace("{{VERSION}}", version).replace("{{PKG}}", pkg), encoding="utf-8")
 (out / ".nojekyll").touch()
+# the plugin: its page, and the zips .github/workflows/plugin.yml built, tested and put on the branch plugin-builds
+subprocess.run(["git", "-C", str(root), "fetch", "-q", "origin", "plugin-builds"], check=True)
+got = lambda name: subprocess.run(["git", "-C", str(root), "show", f"FETCH_HEAD:{name}"], check=True, capture_output=True).stdout
+if f"Hivegrind FM1 {version}," not in got("README.md").decode():
+    raise SystemExit(f"plugin-builds isn't {version}: " + got("README.md").decode())
+(out / "plugin").mkdir()
+sums = dict(reversed(line.split()) for line in got("SHA256SUMS").decode().splitlines())
+page = (root / "web/plugin.html").read_text(encoding="utf-8").replace("/*HIVE*/", (root / "web/hive.css").read_text(encoding="utf-8")).replace("{{VERSION}}", version)
+for system in ("Mac", "Windows", "Linux"):
+    name = f"Hivegrind-FM1-{system}.zip"
+    data = got(name)
+    if hashlib.sha256(data).hexdigest() != sums[name]:
+        raise SystemExit(f"{name} isn't what was built")
+    (out / "plugin" / name).write_bytes(data)
+    page = page.replace("{{" + system.upper() + "}}", f"{len(data) / 1e6:.1f} MB")
+(out / "plugin/SHA256SUMS").write_bytes(got("SHA256SUMS"))
+(out / "plugin/index.html").write_text(page, encoding="utf-8")
+shutil.copy(root / "docs/readme/plugin.jpg", out / "plugin/plugin.jpg")
 left = [str(p) for p in out.rglob("*.html") if re.search(r'href="Hivegrind FM1 |\{\{[A-Z]+\}\}', p.read_text(encoding="utf-8"))]
 if left:
     raise SystemExit("links or placeholders left in: " + ", ".join(left))

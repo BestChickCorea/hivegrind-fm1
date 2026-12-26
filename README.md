@@ -3,6 +3,7 @@
 <p align="center">
 <a href="https://bestchickcorea.github.io/hivegrind-fm1/emu/"><img src="docs/readme/play.png" height="52" alt="Play it now"></a>&nbsp;
 <a href="https://bestchickcorea.github.io/hivegrind-fm1/install/"><img src="docs/readme/install.png" height="52" alt="Install it"></a>&nbsp;
+<a href="https://bestchickcorea.github.io/hivegrind-fm1/plugin/"><img src="docs/readme/plugin-button.png" height="52" alt="Get the plugin"></a>&nbsp;
 <a href="https://bestchickcorea.github.io/hivegrind-fm1/manual/"><img src="docs/readme/guide-button.png" height="52" alt="Read the guide"></a>
 </p>
 
@@ -36,6 +37,13 @@ A quick start, then every page, chords, scenes, saving and MIDI.
 </tr>
 </table>
 
+## Use it in your music program
+
+<a href="https://bestchickcorea.github.io/hivegrind-fm1/plugin/"><img src="docs/readme/plugin.jpg" width="100%" alt="The plugin's window: the FM-1's knobs, screen, buttons and keys, with all eight drones lit"></a>
+
+**[Get the plugin](https://bestchickcorea.github.io/hivegrind-fm1/plugin/)**: a VST3 for Mac, Windows and Linux, and an Audio Unit for Mac. It's the real firmware, so you don't
+need an FM-1. It follows the project's tempo, every control can be automated, and your project keeps the sound and its scenes.
+
 ## What you can do with it
 
 <img src="docs/readme/screens.png" width="100%" alt="Six of the synth's own screens: play eight drones, spread a chord, morph scenes, set it moving, step the filter, strike a rhythm">
@@ -59,7 +67,7 @@ A quick start, then every page, chords, scenes, saving and MIDI.
 Prefer files? They're in the [latest release](https://github.com/BestChickCorea/hivegrind-fm1/releases/latest).
 
 Built on [fm1-base](https://github.com/charlesvestal/fm1-base) with Julius Vitkauskas's
-[pi32v2-llvm](https://github.com/jvitkauskas/pi32v2-llvm). MPL-2.0.
+[pi32v2-llvm](https://github.com/jvitkauskas/pi32v2-llvm). MPL-2.0. The plugin is built with [JUCE](https://juce.com), and is AGPL-3.0 as a whole.
 
 ---
 
@@ -94,6 +102,7 @@ the top of it. `fmhub.json` is its card on [The Firmware Hub](https://thefirmwar
 | `app/dsp/drone_engine.h` | The data structures, the lock-free hand-off, and who runs on which core |
 | `app/dsp/drone_engine.c` | The control step, the oscillator kernel, the effects, the factory scenes |
 | `app/remote.inc`, `web/control/` | Every control over USB: the FM-1's side, and the installer page's Controls tab. `words.js` has what each control is called and does, in plain words, and which part of the page it is in; `tests/page_test.mjs` tries the page in Chrome. The emulator has the same page under its synth (`tools/controls_page.py` puts it in both; `tests/emulator_test.mjs`) |
+| `plugin/` | The VST3 and the Audio Unit: the firmware in a JUCE plugin ([its README](plugin/README.md)) |
 | `tools/hivegrind-mcp/` | The MCP server, for Claude and other assistants |
 | `app/app.c`, `app.h`, `fm1.toml` | The app on fm1-base: panel, screen, MIDI, storage, the two cores |
 | `app/controls.inc`, `scenes.inc`, `panel.inc`, `screen.inc` | app.c in parts: every control in one table; scenes and the note pages; keys, knobs and lights; the pictures |
