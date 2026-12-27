@@ -63,6 +63,8 @@ fi
 cp app/build/hivegrind-fm1.fwsc "$OUT/"
 
 if [ "$web" = 1 ]; then
+    # the plugin (plugin/) runs this same build. It's kept, so GitHub builds the plugin from the very firmware tested here
+    cmp -s app/build/emu/app.wasm plugin/firmware/app.wasm || echo "build.sh: the plugin has another build of the firmware: cp app/build/emu/app.wasm plugin/firmware/"
     python3 tools/make_emulator.py app/build/emu/app.wasm "$OUT/Hivegrind FM1 Emulator.html"
     if command -v node >/dev/null 2>&1; then
         node tests/emulator_test.mjs "$OUT/Hivegrind FM1 Emulator.html" || { echo "The emulator page failed its test: stopped."; exit 1; }

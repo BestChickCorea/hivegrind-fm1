@@ -218,6 +218,7 @@ def main():
              f'<p class="fwname">{name} {version}</p>'
              f'<p class="small">The firmware inside this page: built {built} from commit {commit}. Identity {product}, '
              f'{len(raw):,} bytes, SHA-256 <code>{sha[:16]}</code>…</p>'
+             '<p class="small">No FM-1? <a href="https://bestchickcorea.github.io/hivegrind-fm1/plugin/">Get it as a plugin</a> for your music program.</p>'
              + ('<p style="margin-top:8px"><b>This build has not run on a real FM-1 yet.</b> Read out the whole flash with '
                 '<a href="https://github.com/jvitkauskas/m-flasher">M-Flasher</a> first, and install it only on an FM-1 you are ready to recover.</p>'
                 if HARDWARE_UNTESTED else '') + '</div>')
