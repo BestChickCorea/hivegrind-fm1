@@ -4,7 +4,7 @@
 name: Plugin
 on:
   push:
-    branches: [main, plugin]
+    branches: [plugin]
     paths: ['plugin/**', '.github/workflows/plugin.yml']
   workflow_dispatch:
 permissions:
@@ -34,7 +34,7 @@ jobs:
           xvfb-run -a b/plugin_test
           curl -fsSL -o p.zip $PLUGINVAL/pluginval_Linux.zip
           echo "c01c49d8063965c4c2dea8324468336768f5c9139e0b1caebde14c2400b55352  p.zip" | sha256sum -c - && unzip -q p.zip
-          mkdir -p out && cp -r "b/HivegrindFM1_artefacts/Release/VST3/Hivegrind FM1.vst3" plugin/INSTALL.txt plugin/LICENSE-AGPL-3.0.txt out/
+          mkdir -p out && cp -r "b/HivegrindFM1_artefacts/Release/VST3/Hivegrind FM1.vst3" plugin/INSTALL.txt plugin/LICENSE-AGPL-3.0.txt plugin/THIRD-PARTY.txt out/
           strip --strip-unneeded "out/Hivegrind FM1.vst3/Contents/x86_64-linux/Hivegrind FM1.so"
           xvfb-run -a ./pluginval --strictness-level 10 --validate-in-process --timeout-ms 300000 --validate "$PWD/out/Hivegrind FM1.vst3" > pv.log || { tail -80 pv.log; exit 1; }
           echo "pluginval: strictness 10 passed"
@@ -57,7 +57,7 @@ jobs:
           b/Release/plugin_test
       - run: |
           A=b/HivegrindFM1_artefacts/Release
-          mkdir -p out && cp -R "$A/VST3/Hivegrind FM1.vst3" "$A/AU/Hivegrind FM1.component" plugin/INSTALL.txt plugin/LICENSE-AGPL-3.0.txt out/
+          mkdir -p out && cp -R "$A/VST3/Hivegrind FM1.vst3" "$A/AU/Hivegrind FM1.component" plugin/INSTALL.txt plugin/LICENSE-AGPL-3.0.txt plugin/THIRD-PARTY.txt out/
           for p in "out/Hivegrind FM1.vst3" "out/Hivegrind FM1.component"; do
             strip -x "$p/Contents/MacOS/Hivegrind FM1"
             codesign --force --deep --timestamp=none -s - "$p"
@@ -95,7 +95,7 @@ jobs:
           b/Release/plugin_test.exe
           curl -fsSL -o p.zip $PLUGINVAL/pluginval_Windows.zip
           echo "c08e61ce3b96db41636f8ec7e76f4c7e2c13ebdac7fa1b5a1f52b4f32ec715ab  p.zip" | sha256sum -c - && 7z x -y p.zip > /dev/null
-          mkdir -p out && cp -r "b/HivegrindFM1_artefacts/Release/VST3/Hivegrind FM1.vst3" plugin/INSTALL.txt plugin/LICENSE-AGPL-3.0.txt out/
+          mkdir -p out && cp -r "b/HivegrindFM1_artefacts/Release/VST3/Hivegrind FM1.vst3" plugin/INSTALL.txt plugin/LICENSE-AGPL-3.0.txt plugin/THIRD-PARTY.txt out/
           ./pluginval.exe --strictness-level 10 --validate-in-process --timeout-ms 300000 --validate "$(cygpath -w "$PWD/out/Hivegrind FM1.vst3")" > pv.log 2>&1 || { tail -80 pv.log; exit 1; }
           echo "pluginval: strictness 10 passed"
           (cd out && 7z a -tzip ../Hivegrind-FM1-Windows.zip . > /dev/null)

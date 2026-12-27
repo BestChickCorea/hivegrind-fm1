@@ -55,6 +55,7 @@ for system in ("Mac", "Windows", "Linux"):
 (out / "plugin/SHA256SUMS").write_bytes(got("SHA256SUMS"))
 (out / "plugin/index.html").write_text(page, encoding="utf-8")
 shutil.copy(root / "docs/readme/plugin.jpg", out / "plugin/plugin.jpg")
+shutil.copy(root / "plugin/THIRD-PARTY.txt", out / "plugin/THIRD-PARTY.txt")
 left = [str(p) for p in out.rglob("*.html") if re.search(r'href="Hivegrind FM1 |\{\{[A-Z]+\}\}', p.read_text(encoding="utf-8"))]
 if left:
     raise SystemExit("links or placeholders left in: " + ", ".join(left))
