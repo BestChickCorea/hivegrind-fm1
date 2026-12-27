@@ -43,7 +43,7 @@ jobs:
         with: { name: zip-linux, path: Hivegrind-FM1-Linux.zip }
   mac:
     needs: linux
-    runs-on: macos-latest
+    runs-on: macos-15-intel                      # (it builds for both kinds; the Apple silicon ones are often all taken)
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with: { persist-credentials: false }
