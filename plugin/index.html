@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hivegrind FM1 plugin: VST3 and Audio Unit</title>
+<meta name="description" content="Hivegrind FM1 as an instrument plugin: a 48-oscillator drone synth for your music program. VST3 for Mac, Windows and Linux, Audio Unit for Mac. Free.">
+<meta property="og:title" content="Hivegrind FM1, the plugin">
+<meta property="og:description" content="A 48-oscillator drone synth for your music program. VST3 and Audio Unit, free.">
+<meta property="og:image" content="https://bestchickcorea.github.io/hivegrind-fm1/plugin/plugin.jpg">
+<!-- The plugin's page. Source: web/plugin.html; tools/make_pages.py fills it in and puts the downloads beside it. -->
+<style>
+  /* Hivegrind FM1's colors, for all its pages: a bee's (yellow and black, the stripes, and the blue it sees best).
+     tools/make_*.py put this in place of the HIVE mark. The FM-1's own HIVE scheme (app/themes.inc) goes with it. */
+  :root { color-scheme: light dark; --yellow: #ffd414; --black: #17150a;
+    --page: #fffdf0; --card: #fff4bd; --ink: #17150a; --dim: #575231; --line: #ded490; --accent: #1f3fc0; --code: #f8eeb6;
+    --go: #17150a; --on-go: #ffd414; --bad: #a81c12; --focus: #1f3fc0; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --page: #12110a; --card: #211f11; --ink: #f7f2da; --dim: #bdb58c; --line: #3d391f; --accent: #a9bfff; --code: #2c2914;
+    --go: #ffd414; --on-go: #17150a; --bad: #ff8f78; --focus: #a9bfff; } }
+  :root[data-theme="dark"] {
+    --page: #12110a; --card: #211f11; --ink: #f7f2da; --dim: #bdb58c; --line: #3d391f; --accent: #a9bfff; --code: #2c2914;
+    --go: #ffd414; --on-go: #17150a; --bad: #ff8f78; --focus: #a9bfff; }
+  body::before { content: ""; display: block; height: 14px; background: repeating-linear-gradient(135deg, var(--yellow) 0 18px, var(--black) 18px 36px); }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.in { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+.band { background: var(--yellow); color: var(--black); padding: 28px 0 40px; }
+.band a { color: var(--black); }
+h1 { font-size: clamp(38px, 7vw, 68px); font-weight: 800; line-height: .98; margin: 14px 0 14px; letter-spacing: -.035em; }
+h2 { font-size: 24px; margin: 44px 0 10px; }
+h3 { font-size: 18px; margin: 0 0 4px; }
+p, li { max-width: 64ch; }
+p { margin: 0 0 14px; }
+.band p { font-size: 19px; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.band :focus-visible { outline-color: #1f3fc0; }
+.gets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px; margin: 22px 0 0; }
+.gets a { display: block; padding: 14px 18px; border-radius: 12px; background: var(--black); color: var(--yellow); text-decoration: none; }
+.gets a:hover { background: #3a3518; }
+.gets b { display: block; font-size: 19px; }
+.gets span { font-size: 14.5px; color: #f7f2da; }
+img.shot { display: block; width: 100%; height: auto; margin: 32px 0 0; border-radius: 12px; border: 1px solid var(--line); }
+.note { margin: 0 0 16px; padding: 14px 18px; border-left: 6px solid var(--yellow); background: var(--card); }
+pre { background: var(--code); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font: 13.5px/1.5 ui-monospace, "SF Mono", monospace; }
+code { font: 14px ui-monospace, "SF Mono", monospace; background: var(--code); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere; }
+pre code { padding: 0; background: none; }
+footer { margin: 44px 0 40px; color: var(--dim); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+<div class="band"><div class="in">
+<a href="../">Hivegrind FM1 home</a>
+<h1>Hivegrind FM1 in your music program</h1>
+<p>The real firmware as an instrument plugin, with the FM-1’s screen, keys and knobs. You don’t need an FM-1. It’s free.</p>
+<div class="gets">
+<a href="Hivegrind-FM1-Mac.zip" download><b>Download for Mac</b><span>VST3 and Audio Unit, 12.4 MB<br>macOS 10.15 or later, Apple silicon and Intel</span></a>
+<a href="Hivegrind-FM1-Windows.zip" download><b>Download for Windows</b><span>VST3, 3.3 MB<br>Windows 10 or later, 64-bit</span></a>
+<a href="Hivegrind-FM1-Linux.zip" download><b>Download for Linux</b><span>VST3, 3.9 MB<br>64-bit</span></a>
+</div>
+</div></div>
+<div class="in">
+<img class="shot" src="plugin.jpg" width="1800" height="1202" alt="The plugin’s window: the FM-1’s knobs, screen, buttons and keys, with all eight drones lit, and a strip above for MIDI notes and tempo.">
+
+<h2>First sound</h2>
+<ol>
+<li>Put <b>Hivegrind FM1</b> on an instrument track. It starts silent.</li>
+<li>Hold a note. Drones come in, and fade when you let go.</li>
+<li>Click one of the first eight white keys in its window. That drone <b>stays on</b> until you click it again.</li>
+<li>The next eight white keys are <b>scenes</b>: click one and the whole sound glides there.</li>
+</ol>
+<p>Everything else works as in <a href="../manual/">the guide</a>. <b>Right-click</b> a key or button to hold it down. Drag <b>up</b> on a held key to press harder.</p>
+
+<h2>What it does in a project</h2>
+<ul>
+<li><b>Automate it:</b> more than 500 parameters, each with a plain name, such as “Drone 3 Root” or “Filter cutoff”.</li>
+<li><b>Follow the tempo:</b> gaps, strikes, runner and chord progressions keep the project’s time. <b>Clock Speed</b> picks the step, from 2 bars to 1/16.</li>
+<li><b>Save it:</b> the project keeps the sound, the settings and the eight scenes you saved in it.</li>
+<li><b>Use several:</b> each copy is its own synth.</li>
+<li><b>Choose what notes do:</b> <b>MIDI notes</b> at the top brings drones in while you hold a note, latches a drone for each note, or moves every drone.</li>
+</ul>
+
+<h2 id="mac">Install it on a Mac</h2>
+<div class="note"><b>macOS blocks it until you allow it</b>, because it isn’t signed with a paid Apple certificate. Step 4 allows these two files and nothing else.</div>
+<ol>
+<li>Quit your music program and unzip the download.</li>
+<li>In the Finder, choose <b>Go &gt; Go to Folder</b> and enter <code>~/Library/Audio/Plug-Ins</code></li>
+<li>Put <b>Hivegrind FM1.component</b> in <b>Components</b> (Logic Pro, GarageBand, MainStage) and <b>Hivegrind FM1.vst3</b> in <b>VST3</b> (most others).</li>
+<li>Open <b>Terminal</b>, paste this and press Return:
+<pre tabindex="0"><code>xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/Components/"Hivegrind FM1.component" ~/Library/Audio/Plug-Ins/VST3/"Hivegrind FM1.vst3"</code></pre></li>
+<li>Start your music program. If it isn’t listed, have it scan its plugins again.</li>
+</ol>
+
+<h2 id="windows">Install it on Windows</h2>
+<ol>
+<li>Close your music program and unzip the download.</li>
+<li>Copy the folder <b>Hivegrind FM1.vst3</b> into <code>C:\Program Files\Common Files\VST3</code></li>
+<li>Start your music program. If it isn’t listed, have it scan its plugins again.</li>
+</ol>
+
+<h2 id="linux">Install it on Linux</h2>
+<p>Unzip the download and copy the folder <b>Hivegrind FM1.vst3</b> into <code>~/.vst3</code></p>
+
+<h2>Good to know</h2>
+<ul>
+<li>It’s new. It passes the standard plugin tests (pluginval at its strictest, and Apple’s auval), but hasn’t been tried in every music program. <a href="https://github.com/BestChickCorea/hivegrind-fm1/issues">Tell us</a> if something’s wrong.</li>
+<li>It doesn’t connect to an FM-1. To control one, use the <a href="../install/#controls">Controls page</a>.</li>
+<li>Firmware 0.27.1. Check a download: <a href="SHA256SUMS">SHA-256 sums</a>.</li>
+</ul>
+<footer>Hivegrind FM1 is unofficial, not made or endorsed by M-VAVE. The plugin is AGPL-3.0, built with JUCE; <a href="https://github.com/BestChickCorea/hivegrind-fm1/tree/main/plugin">its source</a>, <a href="THIRD-PARTY.txt">other licenses</a>. VST is a trademark of Steinberg Media Technologies GmbH. Audio Units is a trademark of Apple Inc.</footer>
+</div>
+</main>
+</body>
+</html>
